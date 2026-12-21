@@ -175,10 +175,10 @@ export default function Page() {
 
             <section className="page s">
               <div className="win sec">
-                <div className="eb">01 THE 50 MS</div>
-                <h2 className="h2">People judge the visual appeal of a page in 50 milliseconds, before they read a word.</h2>
+                <div className="eb">01 - THE 50 MS</div>
+                <h2 className="h2 goth">People judge the visual appeal of a page in 50 milliseconds, before they read a word.</h2>
                 <p className="cite">(Lindgaard et al., 2006)</p>
-                <p className="bd">Great products with weak presentation lose that moment every day.</p>
+                <p className="bd serif">Great products with weak presentation lose that moment every day.</p>
               </div>
             </section>
 

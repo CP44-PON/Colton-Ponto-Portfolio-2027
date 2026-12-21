@@ -125,7 +125,6 @@ export default function Page() {
                 </a>
                 <h1 className="name">Colton Ponto</h1>
                 <p className="ad">ART DIRECTION</p>
-                <div className="hop">HOUSE OF PONTO</div>
 
                 <div className="mid">
                   {panel === 'none' && (
@@ -168,8 +167,9 @@ export default function Page() {
                     {panel === 'buy' ? '→ BUY ←' : 'BUY'}
                   </button>
                   <button className="btn big" type="button">VIDEOS</button>
-                  <a className="btn big" href="#contact">CONTACT</a>
+                  <a className="btn big" href="#contact">BOOK</a>
                 </div>
+                <div className="hop">HOUSE OF PONTO</div>
               </div>
             </section>
 

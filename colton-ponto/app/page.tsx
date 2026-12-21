@@ -2,8 +2,10 @@
 
 import { useEffect, useState, type MouseEvent } from 'react'
 import { revealEmail } from './actions'
+import { Story } from './components/story'
 
 type Panel = 'none' | 'work' | 'buy'
+type Scene = 'hero' | 'mid' | 'contact'
 
 // TODO before launch: swap these for the real links
 const CALENDLY_URL = 'https://calendly.com/'
@@ -46,7 +48,7 @@ function Icon({ d }: { d: string }) {
 export default function Page() {
   const [panel, setPanel] = useState<Panel>('none')
   const [rail, setRail] = useState(false)
-  const [atContact, setAtContact] = useState(false)
+  const [scene, setScene] = useState<Scene>('hero')
   const [clock, setClock] = useState('--:--:--')
   const [robot, setRobot] = useState<'idle' | 'checking' | 'done'>('idle')
   const [email, setEmail] = useState('')
@@ -57,7 +59,6 @@ export default function Page() {
     return () => clearInterval(t)
   }, [])
 
-  const near = panel !== 'none' || atContact
   const toggle = (p: Panel) => setPanel((cur) => (cur === p ? 'none' : p))
   const go = (fn: () => void) => (e: MouseEvent) => {
     // keep the in-page anchor behaviour, plus run our state change
@@ -67,7 +68,7 @@ export default function Page() {
 
   return (
     <div className="root">
-      <div className="stamp">
+      <div className="stamp perf">
         <div className={rail ? 'rail open' : 'rail'} aria-label="Menu">
           <button className="rb" type="button" onClick={() => setRail((r) => !r)} aria-expanded={rail} aria-label="Toggle menu" title="Menu">
             <svg className="i-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h12M2 8.5h12M2 12.5h12" /></svg>
@@ -79,13 +80,14 @@ export default function Page() {
           <a className="rb" href="#contact" onClick={go(() => setRail(false))} aria-label="Contact" title="Contact"><Icon d={I.mail} /></a>
         </div>
 
-        <div className="pic">
+        <div className={`pic at-${scene}`}>
           <div
-            className={near ? 'sc far go' : 'sc far'}
+            className="sc far"
             role="img"
             aria-label="A walled stone city with towers and a dome stands in the center of a snowy plain at dusk. A river and a stone bridge lie in front of it, a road lined with pines leads toward it, mountains rise behind, and a bright yellow light with long beams glows over the skyline."
           />
-          <div className={near ? 'sc near go' : 'sc near'} aria-hidden="true" />
+          <div className="sc near" aria-hidden="true" />
+          <div className="wash" aria-hidden="true" />
 
           <aside className={rail ? 'drawer open' : 'drawer'} aria-label="Site menu">
             <div className="dr-head">
@@ -113,8 +115,14 @@ export default function Page() {
             className="scroll"
             onScroll={(e) => {
               const t = e.currentTarget
-              const at = t.scrollTop > t.clientHeight * 0.4
-              setAtContact((cur) => (cur === at ? cur : at))
+              const contact = t.querySelector<HTMLElement>('#contact')
+              const next: Scene =
+                contact && t.scrollTop >= contact.offsetTop - t.clientHeight * 0.5
+                  ? 'contact'
+                  : t.scrollTop > t.clientHeight * 0.3
+                    ? 'mid'
+                    : 'hero'
+              setScene((cur) => (cur === next ? cur : next))
             }}
           >
             <section id="top" className="page">
@@ -163,69 +171,15 @@ export default function Page() {
                   )}
                 </div>
 
-                <div className="btns3">
-                  <button className={panel === 'work' ? 'btn big on' : 'btn big'} type="button" onClick={() => toggle('work')}>WORK</button>
-                  <button className={panel === 'buy' ? 'btn buy big on' : 'btn buy big'} type="button" onClick={() => toggle('buy')}>
-                    {panel === 'buy' ? '→ BUY ←' : 'BUY'}
-                  </button>
-                  <button className="btn big" type="button">VIDEOS</button>
-                  <a className="btn big" href="#contact">BOOK</a>
+                <div className="btns2">
+                  <a className="btn buy big" href="#offer" onClick={go(() => setPanel('none'))}>SEE THE OFFER</a>
+                  <button className={panel === 'work' ? 'btn big on' : 'btn big'} type="button" onClick={() => toggle('work')} aria-pressed={panel === 'work'}>SEE THE WORK</button>
                 </div>
                 <div className="hop">HOUSE OF PONTO</div>
               </div>
             </section>
 
-            <section className="page s">
-              <div className="win sec">
-                <div className="eb">01 - THE 50 MS</div>
-                <h2 className="h2 goth">People judge the visual appeal of a page in 50 milliseconds, before they read a word.</h2>
-                <p className="cite">(Lindgaard et al., 2006)</p>
-                <p className="bd serif">Great products with weak presentation lose that moment every day.</p>
-              </div>
-            </section>
-
-            <section className="page s">
-              <div className="win sec">
-                <div className="eb">02 WHAT I TUNE</div>
-                <h2 className="h2">Type and kerning, spacing, color, hierarchy, logo, packaging, site, print, and the offer itself, so it says what you mean to the people you want.</h2>
-              </div>
-            </section>
-
-            <section className="page s">
-              <div className="win sec">
-                <div className="eb">03 HOW IT WORKS</div>
-                <div className="li">
-                  <div className="lt">STRAIGHTEN THE PICTURE<span>One hour, $144</span></div>
-                  <p className="bd">A redlined review of your work plus the recording.</p>
-                </div>
-                <div className="li">
-                  <div className="lt">FIT &amp; FINISH SPRINT<span>1, 3 or 7 days</span></div>
-                  <p className="bd">I make the changes, set up print, and build what&apos;s missing. The shorter the sprint, the higher the price.</p>
-                </div>
-                <p className="bd">Every job gets a before-and-after test with strangers.</p>
-              </div>
-            </section>
-
-            <section className="page s">
-              <div className="win sec">
-                <div className="eb">04 I BUILD IT</div>
-                <p className="bd">I&apos;m a creative technologist. If your idea needs a proper Kindle file, a tester, or a print setup, I research it, build it, and make sure it works.</p>
-              </div>
-            </section>
-
-            <section className="page s">
-              <div className="win sec">
-                <div className="eb">05 WHO IT&apos;S FOR</div>
-                <p className="bd">Founders who know their craft and want to work as a team. If you need convincing, I&apos;m not the one.</p>
-              </div>
-            </section>
-
-            <section className="page s">
-              <div className="win sec close">
-                <h2 className="h2">Have you ever thought your product could be the best?</h2>
-                <a className="btn buy big" href="#top" onClick={go(() => setPanel('buy'))}>BUY</a>
-              </div>
-            </section>
+            <Story calendlyUrl={CALENDLY_URL} onSeeSprints={() => setPanel('buy')} />
 
             <section id="contact" className="page">
               <div className="win form">

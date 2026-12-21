@@ -1,5 +1,35 @@
 import { BeforeAfter } from './before-after'
 
+// Blackletter 5 on Jacquard 24's pixel grid: 12 px wide plus 1 px side bearings, 17 rows above the baseline, 5 below.
+const FIVE = [
+  '..#........#',
+  '..##########',
+  '..##########',
+  '..###.......',
+  '..###.......',
+  '..###.......',
+  '..###.......',
+  '..###.####..',
+  '..#########.',
+  '..###...####',
+  '..#.....####',
+  '........####',
+  '........####',
+  '........####',
+  '.......####.',
+  '.##...####..',
+  '###..####...',
+  '########....',
+  '.#####......',
+  '..##........',
+  '...##.......',
+  '....###.....',
+]
+
+const FIVE_PATH = FIVE.flatMap((row, y) =>
+  [...row.matchAll(/#+/g)].map((m) => `M${(m.index ?? 0) + 1} ${y}h${m[0].length}v1h-${m[0].length}z`),
+).join('')
+
 const TUNE = ['Type & kerning', 'Color & spacing', 'Hierarchy', 'Logo', 'Packaging', 'Site & print']
 
 export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSeeSprints: () => void }) {
@@ -7,7 +37,11 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
     <>
       <section className="page y num" aria-labelledby="num-h">
         <h2 id="num-h" className="num-h">
-          50<span> ms</span>
+          <span className="vh">5</span>
+          <svg className="five" viewBox="0 0 14 22" aria-hidden="true" focusable="false">
+            <path d={FIVE_PATH} />
+          </svg>
+          0<span> ms</span>
         </h2>
         <p className="y-line sans">That&apos;s how long your business gets.</p>
       </section>
@@ -22,7 +56,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
 
       <section className="page y" aria-labelledby="tune-h">
         <div className="y-col">
-          <h2 id="tune-h" className="y-eb">WHAT I TUNE</h2>
+          <h2 id="tune-h" className="y-eb">WHAT I TUNE &amp; ELEVATE</h2>
           <ul className="tiles">
             {TUNE.map((t) => (
               <li className="tile perf" key={t}>
@@ -35,13 +69,13 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
 
       <section id="offer" className="page y" aria-labelledby="ways-h">
         <div className="y-col">
-          <h2 id="ways-h" className="y-eb">TWO WAYS IN</h2>
+          <h2 id="ways-h" className="y-eb goth">Work with Me</h2>
           <div className="ways">
             <article className="way perf">
               <div className="way-in">
-                <h3 className="way-h">Straighten the Picture</h3>
+                <h3 className="way-h">Collab &amp; Critique</h3>
                 <p className="way-m">1 HOUR · $144</p>
-                <p className="way-p">Redlined review plus recording.</p>
+                <p className="way-p">1 hour meeting, with a bonus 30 mins if requested.</p>
                 <a className="btn" href={calendlyUrl} target="_blank" rel="noopener noreferrer">BOOK</a>
               </div>
             </article>
@@ -72,7 +106,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
       <section className="page y close-y" aria-labelledby="close-h">
         <h2 id="close-h" className="close-h">Could your product be the best?</h2>
         <a className="btn big" href={calendlyUrl} target="_blank" rel="noopener noreferrer">BOOK APPOINTMENT</a>
-        <p className="close-s">Team effort. No convincing needed.</p>
+        <p className="close-s">Collaborative effort. No convincing needed.</p>
       </section>
     </>
   )

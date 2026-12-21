@@ -113,6 +113,15 @@ body{margin:0;background:#0c0c0c}
 .mail:hover{text-decoration:underline;text-underline-offset:5px}
 .mail:focus-visible{outline:3px solid #f2c230;outline-offset:3px}
 .demo{margin:0;font:400 20px/1.1 'VT323',monospace;text-align:center;color:#a3a198}
+
+.win.form{background:#f2c230;color:#0c0c0c}
+.form .eyebrow,.form .demo,.form .lnk,.form .mail,.form .robot-lbl small,.form .robot-tag{color:#0c0c0c}
+.form .robot{background:transparent;color:#0c0c0c;border-color:#0c0c0c}
+.form .robot-box,.form .robot.done .robot-box{border-color:#0c0c0c}
+.form .robot:hover:not(:disabled) .robot-box{background:rgb(12 12 12/.12)}
+.form .robot-box svg{stroke:#0c0c0c}
+.form .robot-spin{background:#0c0c0c}
+.form .robot:focus-visible,.form .lnk:focus-visible,.form .mail:focus-visible{outline-color:#0c0c0c}
 .close{align-items:center;text-align:center;gap:20px}
 html,body{height:100%}
 
@@ -126,6 +135,10 @@ html,body{height:100%}
 .y-line{margin:0;font:700 clamp(20px,2.4vw,30px)/1.25 'Playfair Display',Georgia,serif;text-wrap:balance}
 .y-line.sm{font-size:clamp(17px,1.8vw,22px)}
 .num-h{margin:0;font:400 clamp(120px,min(30cqw,52cqh),440px)/.85 'Jacquard 24',serif;letter-spacing:0;white-space:nowrap}
+/* custom blackletter 5 drawn on Jacquard 24's pixel grid: 1 px = 30/1290 em */
+.five{--px:calc(30em/1290);display:inline-block;width:calc(14*var(--px));height:calc(22*var(--px));vertical-align:calc(-5*var(--px));fill:currentColor;shape-rendering:crispEdges}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.y-eb.goth{font:400 36px/1 'Jacquard 24',serif;letter-spacing:.02em}
 .y-line.sans{font-family:'Inter','Helvetica Neue',Arial,sans-serif;letter-spacing:-.01em}
 .num-h span{font-size:.42em;letter-spacing:0}
 

@@ -9,7 +9,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
         <h2 id="num-h" className="num-h">
           50<span> ms</span>
         </h2>
-        <p className="y-line">That&apos;s how long your business gets.</p>
+        <p className="y-line sans">That&apos;s how long your business gets.</p>
       </section>
 
       <section className="page y" aria-labelledby="proof-h">

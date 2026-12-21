@@ -96,7 +96,7 @@ body{margin:0;background:#0c0c0c}
 .form{align-items:stretch;text-align:left}
 .eyebrow{font:400 12px/1 'Silkscreen',monospace;letter-spacing:.3em;color:#a3a198;text-align:center}
 .flabel{margin:0;font:700 22px/1 'Silkscreen',monospace;letter-spacing:.14em;text-align:center}
-.robot{align-self:center;display:flex;align-items:center;gap:14px;width:min(340px,100%);box-sizing:border-box;padding:12px 14px;background:#0c0c0c;color:#efede4;border:2px solid #efede4;cursor:pointer;text-align:left}
+.robot{align-self:center;display:flex;align-items:center;gap:14px;width:min(400px,100%);box-sizing:border-box;padding:12px 14px;background:#0c0c0c;color:#efede4;border:2px solid #efede4;cursor:pointer;text-align:left}
 .robot:hover:not(:disabled) .robot-box{background:#1f1f1d}
 .robot:disabled{cursor:default}
 .robot:focus-visible{outline:3px solid #efede4;outline-offset:3px}
@@ -105,7 +105,8 @@ body{margin:0;background:#0c0c0c}
 .robot-box svg{width:22px;height:22px;fill:none;stroke:#f2c230;stroke-width:2.4;stroke-linecap:square}
 .robot-spin{width:12px;height:12px;background:#efede4;animation:robot-blink .5s steps(2) infinite}
 @keyframes robot-blink{50%{opacity:0}}
-.robot-lbl{flex:1;font:700 14px/1.2 'Silkscreen',monospace;letter-spacing:.08em}
+.robot-lbl{flex:1;display:flex;flex-direction:column;gap:5px;font:700 14px/1.2 'Silkscreen',monospace;letter-spacing:.08em}
+.robot-lbl small{font:400 10px/1.2 'Silkscreen',monospace;letter-spacing:.1em;color:#a3a198}
 .robot-tag{font:400 9px/1.2 'Silkscreen',monospace;letter-spacing:.1em;color:#a3a198;text-align:right}
 .reveal{min-height:34px;display:flex;align-items:center;justify-content:center}
 .mail{font:400 30px/1 'VT323',monospace;color:#f2c230;text-decoration:none;word-break:break-all;text-align:center}
@@ -124,7 +125,8 @@ html,body{height:100%}
 .y-eb{margin:0;font:700 14px/1 'Silkscreen',monospace;letter-spacing:.3em;color:#0c0c0c}
 .y-line{margin:0;font:700 clamp(20px,2.4vw,30px)/1.25 'Playfair Display',Georgia,serif;text-wrap:balance}
 .y-line.sm{font-size:clamp(17px,1.8vw,22px)}
-.num-h{margin:0;font:400 clamp(120px,min(30cqw,52cqh),440px)/.85 'Coral Pixels',serif;letter-spacing:-.02em;white-space:nowrap}
+.num-h{margin:0;font:400 clamp(120px,min(30cqw,52cqh),440px)/.85 'Jacquard 24',serif;letter-spacing:0;white-space:nowrap}
+.y-line.sans{font-family:'Inter','Helvetica Neue',Arial,sans-serif;letter-spacing:-.01em}
 .num-h span{font-size:.42em;letter-spacing:0}
 
 .ba{--s:20px;--r:6px;width:100%;box-sizing:border-box;padding:18px;background:#ecebe3}
@@ -153,10 +155,10 @@ html,body{height:100%}
 .way-q{margin:0;font:400 clamp(24px,3vw,34px)/1.15 'Coral Pixels',serif;text-wrap:balance}
 .way .btn{margin-top:auto}
 
-.close-h{margin:0;font:400 clamp(38px,6cqw,80px)/1.05 'Coral Pixels',serif;text-wrap:balance}
+.close-h{margin:0;font:400 clamp(44px,7cqw,96px)/1 'Jacquard 24',serif;text-wrap:balance}
 .close-s{margin:0;font:400 16px/1.4 'Playfair Display',Georgia,serif}
 
 /* Coral Pixels is a multicolor (COLR) font; #ink (in layout.tsx) thresholds its layered pixels into solid ink */
-.num-h,.tile span,.way-h,.way-q,.close-h{filter:url(#ink)}
+.tile span,.way-h,.way-q{filter:url(#ink)}
 
 @media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}.ways{grid-template-columns:1fr}}

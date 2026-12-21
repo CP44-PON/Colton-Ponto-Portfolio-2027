@@ -185,6 +185,7 @@ export default function Page() {
               <div className="win form">
                 <div className="eyebrow">COLTON PONTO</div>
                 <h2 className="flabel">CONTACT INFO</h2>
+                <p className="demo">Tick the box to reveal my email.</p>
                 <button
                   type="button"
                   role="checkbox"
@@ -209,14 +210,14 @@ export default function Page() {
                       <span className="robot-spin" />
                     ) : null}
                   </span>
-                  <span className="robot-lbl">I AM NOT A ROBOT</span>
+                  <span className="robot-lbl">I AM NOT A ROBOT<small>TICK TO REVEAL CONTACT</small></span>
                   <span className="robot-tag" aria-hidden="true">PONTO<br />CHECK</span>
                 </button>
                 <div className="reveal" aria-live="polite">
                   {robot === 'done' && email ? (
                     <a className="mail" href={`mailto:${email}`}>{email}</a>
                   ) : (
-                    <p className="demo">{robot === 'checking' ? 'VERIFYING...' : 'Tick the box to reveal my email.'}</p>
+                    robot === 'checking' && <p className="demo">VERIFYING...</p>
                   )}
                 </div>
                 <a className="lnk" href="#top" style={{ textAlign: 'center' }}>↑ BACK TO TOP</a>

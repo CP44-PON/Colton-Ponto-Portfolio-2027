@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useState, type FormEvent, type MouseEvent } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
+import { revealEmail } from './actions'
 
 type Panel = 'none' | 'work' | 'buy'
 
@@ -47,7 +48,8 @@ export default function Page() {
   const [rail, setRail] = useState(false)
   const [atContact, setAtContact] = useState(false)
   const [clock, setClock] = useState('--:--:--')
-  const [sent, setSent] = useState(false)
+  const [robot, setRobot] = useState<'idle' | 'checking' | 'done'>('idle')
+  const [email, setEmail] = useState('')
 
   useEffect(() => {
     setClock(mtClock())
@@ -226,21 +228,45 @@ export default function Page() {
             </section>
 
             <section id="contact" className="page">
-              <form
-                className="win form"
-                onSubmit={(e: FormEvent) => {
-                  e.preventDefault()
-                  // TODO before launch: send this to your inbox (Formspree, Resend, a Next.js route handler, etc.)
-                  setSent(true)
-                }}
-              >
+              <div className="win form">
                 <div className="eyebrow">COLTON PONTO</div>
-                <label htmlFor="contact-info" className="flabel">CONTACT INFO</label>
-                <input id="contact-info" className="fld" type="text" placeholder="EMAIL OR PHONE" autoComplete="off" />
-                <button className="btn" type="submit" style={{ alignSelf: 'center' }}>OFFER</button>
-                {sent && <p className="demo">[Demo form. Connect it to your inbox before launch.]</p>}
+                <h2 className="flabel">CONTACT INFO</h2>
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={robot === 'done'}
+                  aria-busy={robot === 'checking'}
+                  disabled={robot !== 'idle'}
+                  className={`robot ${robot}`}
+                  onClick={async () => {
+                    setRobot('checking')
+                    try {
+                      setEmail(await revealEmail())
+                      setRobot('done')
+                    } catch {
+                      setRobot('idle')
+                    }
+                  }}
+                >
+                  <span className="robot-box" aria-hidden="true">
+                    {robot === 'done' ? (
+                      <svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" /></svg>
+                    ) : robot === 'checking' ? (
+                      <span className="robot-spin" />
+                    ) : null}
+                  </span>
+                  <span className="robot-lbl">I AM NOT A ROBOT</span>
+                  <span className="robot-tag" aria-hidden="true">PONTO<br />CHECK</span>
+                </button>
+                <div className="reveal" aria-live="polite">
+                  {robot === 'done' && email ? (
+                    <a className="mail" href={`mailto:${email}`}>{email}</a>
+                  ) : (
+                    <p className="demo">{robot === 'checking' ? 'VERIFYING...' : 'Tick the box to reveal my email.'}</p>
+                  )}
+                </div>
                 <a className="lnk" href="#top" style={{ textAlign: 'center' }}>↑ BACK TO TOP</a>
-              </form>
+              </div>
             </section>
           </main>
         </div>

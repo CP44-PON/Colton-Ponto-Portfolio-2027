@@ -90,7 +90,22 @@ body{margin:0;background:#0c0c0c}
 .foot{position:absolute;left:38px;right:38px;bottom:16px;display:flex;justify-content:space-between;gap:12px;font:700 6px/1 'Silkscreen',monospace;letter-spacing:.14em;color:#0c0c0c}
 .form{align-items:stretch;text-align:left}
 .eyebrow{font:400 12px/1 'Silkscreen',monospace;letter-spacing:.3em;color:#a3a198;text-align:center}
-.flabel{font:700 22px/1 'Silkscreen',monospace;letter-spacing:.14em;text-align:center}
+.flabel{margin:0;font:700 22px/1 'Silkscreen',monospace;letter-spacing:.14em;text-align:center}
+.robot{align-self:center;display:flex;align-items:center;gap:14px;width:min(340px,100%);box-sizing:border-box;padding:12px 14px;background:#0c0c0c;color:#efede4;border:2px solid #efede4;cursor:pointer;text-align:left}
+.robot:hover:not(:disabled) .robot-box{background:#1f1f1d}
+.robot:disabled{cursor:default}
+.robot:focus-visible{outline:3px solid #efede4;outline-offset:3px}
+.robot-box{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;box-sizing:border-box;border:2px solid #efede4}
+.robot.done .robot-box{border-color:#f2c230}
+.robot-box svg{width:22px;height:22px;fill:none;stroke:#f2c230;stroke-width:2.4;stroke-linecap:square}
+.robot-spin{width:12px;height:12px;background:#efede4;animation:robot-blink .5s steps(2) infinite}
+@keyframes robot-blink{50%{opacity:0}}
+.robot-lbl{flex:1;font:700 14px/1.2 'Silkscreen',monospace;letter-spacing:.08em}
+.robot-tag{font:400 9px/1.2 'Silkscreen',monospace;letter-spacing:.1em;color:#a3a198;text-align:right}
+.reveal{min-height:34px;display:flex;align-items:center;justify-content:center}
+.mail{font:400 30px/1 'VT323',monospace;color:#f2c230;text-decoration:none;word-break:break-all;text-align:center}
+.mail:hover{text-decoration:underline;text-underline-offset:5px}
+.mail:focus-visible{outline:3px solid #f2c230;outline-offset:3px}
 .demo{margin:0;font:400 20px/1.1 'VT323',monospace;text-align:center;color:#a3a198}
 .close{align-items:center;text-align:center;gap:20px}
 html,body{height:100%}

@@ -8,7 +8,8 @@ type Panel = 'none' | 'work' | 'buy'
 type Scene = 'hero' | 'mid' | 'contact'
 
 // TODO before launch: swap these for the real links
-const CALENDLY_URL = 'https://calendly.com/'
+// The Calendly slug says 30min but the event is booked as a 1 hour session.
+const CALENDLY_URL = 'https://calendly.com/cp-coltonponto/30min'
 
 const WORK = [
   ['01 BRAND SYSTEMS', '[YEAR]', '[Project name. One line on what you made and why it worked.]'],
@@ -150,7 +151,7 @@ export default function Page() {
                     <div className="stack">
                       <a className="row" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
                         <div className="rh"><span>MEETING</span><span className="dots" /><span>[FREE]</span></div>
-                        <div className="rd">[30 minutes on a call. Pick a time on my Calendly.]</div>
+                        <div className="rd">[1 hour on a call. Pick a time on my Calendly.]</div>
                       </a>
                       <a className="row" href="#contact">
                         <div className="rh"><span>SPRINT</span><span className="dots" /><span>[$ PRICE]</span></div>

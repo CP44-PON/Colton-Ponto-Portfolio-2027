@@ -36,6 +36,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
   return (
     <>
       <section className="page y num" aria-labelledby="num-h">
+        <p className="y-line sans">That&apos;s how long your business gets.</p>
         <h2 id="num-h" className="num-h">
           <span className="vh">5</span>
           <svg className="five" viewBox="0 0 14 22" aria-hidden="true" focusable="false">
@@ -43,7 +44,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
           </svg>
           0<span> ms</span>
         </h2>
-        <p className="y-line sans">That&apos;s how long your business gets.</p>
+        <p className="y-note">(All you get is 50 milliseconds.)</p>
       </section>
 
       <section className="page y" aria-labelledby="proof-h">
@@ -56,7 +57,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
 
       <section className="page y" aria-labelledby="tune-h">
         <div className="y-col">
-          <h2 id="tune-h" className="y-eb">WHAT I TUNE &amp; ELEVATE</h2>
+          <h2 id="tune-h" className="y-eb goth">What I Tune &amp; Elevate</h2>
           <ul className="tiles">
             {TUNE.map((t) => (
               <li className="tile perf" key={t}>
@@ -93,7 +94,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
 
       <section className="page y" aria-labelledby="build-h">
         <div className="y-col">
-          <h2 id="build-h" className="y-eb">I BUILD IT</h2>
+          <h2 id="build-h" className="y-eb goth">I Build It</h2>
           <article className="way perf solo">
             <div className="way-in">
               <p className="way-m">PROOF · KINDLE</p>
@@ -104,7 +105,10 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
       </section>
 
       <section className="page y close-y" aria-labelledby="close-h">
-        <h2 id="close-h" className="close-h">Could your product be the best?</h2>
+        <h2 id="close-h" className="close-h">Could your product
+          <br />
+          be the best?
+        </h2>
         <a className="btn big" href={calendlyUrl} target="_blank" rel="noopener noreferrer">BOOK APPOINTMENT</a>
         <p className="close-s">Collaborative effort. No convincing needed.</p>
       </section>

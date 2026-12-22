@@ -141,7 +141,7 @@ export default function Page() {
                     <div className="offer">
                       <div className="offer-h">You made something great. I make sure it looks it.</div>
                       <p className="offer-p">
-                        Strangers form a first impression of your business in 50 milliseconds. I tune what they see first, then prove it with a before-and-after test.
+                        Strangers form a first impression of your business in 50 milliseconds. I tune what they see first.
                       </p>
                     </div>
                   )}
@@ -172,7 +172,7 @@ export default function Page() {
                 </div>
 
                 <div className="btns2">
-                  <a className="btn buy big" href="#offer" onClick={go(() => setPanel('none'))}>SEE THE OFFER</a>
+                  <a className="btn buy big" href="#offer" onClick={go(() => setPanel('none'))}>WORK WITH ME</a>
                   <button className={panel === 'work' ? 'btn big on' : 'btn big'} type="button" onClick={() => toggle('work')} aria-pressed={panel === 'work'}>SEE THE WORK</button>
                 </div>
                 <div className="hop">HOUSE OF PONTO</div>

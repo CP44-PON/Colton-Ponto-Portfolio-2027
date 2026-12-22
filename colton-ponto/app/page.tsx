@@ -142,7 +142,7 @@ export default function Page() {
                     <div className="offer">
                       <div className="offer-h">You made something great. I make sure it looks it.</div>
                       <p className="offer-p">
-                        Strangers form a first impression of your business in 50 milliseconds. I tune what they see first.
+                        Strangers form a first impression of your business in 50 milliseconds. I tune what they see first, clarify the vision, articulate it, and build it.
                       </p>
                     </div>
                   )}

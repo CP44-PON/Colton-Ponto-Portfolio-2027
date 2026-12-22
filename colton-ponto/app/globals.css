@@ -155,12 +155,16 @@ html,body{height:100%}
 .ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 
 .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
-.tile{--s:16px;--r:5px;display:flex;box-sizing:border-box;aspect-ratio:5/3;padding:12px;background:#ecebe3}
-.tile span{flex:1;display:flex;align-items:center;justify-content:center;padding:8px;border:2px solid #0c0c0c;font:400 clamp(20px,2.6vw,32px)/1.05 'Coral Pixels',serif;color:#0c0c0c;text-wrap:balance}
+.tile{--s:16px;--r:5px;display:flex;box-sizing:border-box;height:clamp(64px,13cqh,84px);padding:10px;background:#ecebe3}
+.tile.wide{grid-column:1/-1}
+.tile span{flex:1;display:flex;align-items:center;justify-content:center;padding:4px 8px;border:2px solid #0c0c0c;font:400 clamp(18px,2.2vw,28px)/1.05 'Coral Pixels',serif;color:#0c0c0c;text-wrap:balance}
 
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}
 .way{--s:20px;--r:6px;box-sizing:border-box;padding:16px;background:#ecebe3;text-align:left}
-.way.solo{width:min(640px,100%)}
+.way.solo{width:min(480px,100%)}
+.way.solo .way-in{padding:16px 18px}
+.way.solo .way-q{font-size:clamp(19px,2.2vw,24px)}
+.build-list{max-width:620px;text-wrap:balance}
 .way-in{box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px;border:2px solid #0c0c0c;color:#0c0c0c}
 .way-h{margin:0;font:400 clamp(26px,2.8vw,34px)/1 'Coral Pixels',serif}
 .way-m{margin:0;font:700 12px/1 'Silkscreen',monospace;letter-spacing:.14em}

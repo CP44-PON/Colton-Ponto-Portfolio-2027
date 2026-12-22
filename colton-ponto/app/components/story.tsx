@@ -30,11 +30,31 @@ const FIVE_PATH = FIVE.flatMap((row, y) =>
   [...row.matchAll(/#+/g)].map((m) => `M${(m.index ?? 0) + 1} ${y}h${m[0].length}v1h-${m[0].length}z`),
 ).join('')
 
+const TUNE_WIDE = ['Communicating with your customer', 'Telling the brand story and making sales']
+
 const TUNE = ['Type & kerning', 'Color & spacing', 'Hierarchy', 'Logo', 'Packaging', 'Site & print']
 
 export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSeeSprints: () => void }) {
   return (
     <>
+      <section className="page y" aria-labelledby="tune-h">
+        <div className="y-col">
+          <h2 id="tune-h" className="y-eb goth">What I Elevate</h2>
+          <ul className="tiles">
+            {TUNE_WIDE.map((t) => (
+              <li className="tile wide perf" key={t}>
+                <span>{t}</span>
+              </li>
+            ))}
+            {TUNE.map((t) => (
+              <li className="tile perf" key={t}>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="page y num" aria-labelledby="num-h">
         <h2 id="num-h" className="num-h">
           <span className="vh">5</span>
@@ -52,19 +72,6 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
           <h2 id="proof-h" className="y-eb">THE PROOF</h2>
           <BeforeAfter />
           <p className="y-line sm">Strangers scored it before. Strangers scored it after.</p>
-        </div>
-      </section>
-
-      <section className="page y" aria-labelledby="tune-h">
-        <div className="y-col">
-          <h2 id="tune-h" className="y-eb goth">What I Elevate</h2>
-          <ul className="tiles">
-            {TUNE.map((t) => (
-              <li className="tile perf" key={t}>
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -101,6 +108,9 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
               <p className="way-q">They needed a proper Kindle file, so I researched it and built the tester.</p>
             </div>
           </article>
+          <p className="y-line build-list">
+            500-page catalogues, monthly magazines, high-end coffee table books, and branding systems.
+          </p>
         </div>
       </section>
 

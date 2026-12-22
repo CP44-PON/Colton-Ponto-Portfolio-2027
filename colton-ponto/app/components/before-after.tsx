@@ -11,9 +11,7 @@ export function BeforeAfter() {
   return (
     <div className="ba perf">
       <div className="ba-frame" style={{ ['--pos' as string]: `${pos}%` }}>
-        <div className="ba-before">
-          <p>[Screenshot of the old Squarespace page]</p>
-        </div>
+        <img className="ba-before" src="/proof-before.png" alt="The old Squarespace site: a cream page with a text menu and three posters in a row." />
         <img className="ba-after" src="/proof-after.png" alt="The new Colton Ponto site: a pixel art city inside a postage stamp frame." />
         <div className="ba-line" aria-hidden="true" />
         <span className="ba-tag l">BEFORE {SCORES.before}</span>

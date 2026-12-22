@@ -36,7 +36,6 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
   return (
     <>
       <section className="page y num" aria-labelledby="num-h">
-        <p className="y-line sans">That&apos;s how long your business gets.</p>
         <h2 id="num-h" className="num-h">
           <span className="vh">5</span>
           <svg className="five" viewBox="0 0 14 22" aria-hidden="true" focusable="false">
@@ -44,7 +43,8 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
           </svg>
           0<span> ms</span>
         </h2>
-        <p className="y-note">(All you get is 50 milliseconds.)</p>
+        <p className="y-line sans">That&apos;s how long your business gets.</p>
+        <p className="y-note">(Just 50 milliseconds.)</p>
       </section>
 
       <section className="page y" aria-labelledby="proof-h">
@@ -57,7 +57,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
 
       <section className="page y" aria-labelledby="tune-h">
         <div className="y-col">
-          <h2 id="tune-h" className="y-eb goth">What I Tune &amp; Elevate</h2>
+          <h2 id="tune-h" className="y-eb goth">What I Elevate</h2>
           <ul className="tiles">
             {TUNE.map((t) => (
               <li className="tile perf" key={t}>
@@ -74,9 +74,9 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
           <div className="ways">
             <article className="way perf">
               <div className="way-in">
-                <h3 className="way-h">Collab &amp; Critique</h3>
+                <h3 className="way-h">Art Direction</h3>
                 <p className="way-m">1 HOUR · $144</p>
-                <p className="way-p">1 hour meeting, with a bonus 30 mins if requested.</p>
+                <p className="way-p">1 hour meeting, with a bonus 30 mins if requested. Collab &amp; critique, work through an idea, refine a campaign.</p>
                 <a className="btn" href={calendlyUrl} target="_blank" rel="noopener noreferrer">BOOK</a>
               </div>
             </article>
@@ -84,7 +84,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
               <div className="way-in">
                 <h3 className="way-h">Fit &amp; Finish Sprint</h3>
                 <p className="way-m">1, 3 OR 7 DAYS</p>
-                <p className="way-p">I make the changes and build what&apos;s missing.</p>
+                <p className="way-p">I make the changes and build what&apos;s missing. No months-long agency process: we research, prepare, and dive right into it.</p>
                 <a className="btn" href="#top" onClick={onSeeSprints}>SEE SPRINTS</a>
               </div>
             </article>
@@ -105,9 +105,9 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
       </section>
 
       <section className="page y close-y" aria-labelledby="close-h">
-        <h2 id="close-h" className="close-h">Could your product
+        <h2 id="close-h" className="close-h">&ldquo;Could your product&hellip;
           <br />
-          be the best?
+          be the best?&rdquo;
         </h2>
         <a className="btn big" href={calendlyUrl} target="_blank" rel="noopener noreferrer">BOOK APPOINTMENT</a>
         <p className="close-s">Collaborative effort. No convincing needed.</p>

@@ -9,11 +9,11 @@ body{margin:0;background:#0c0c0c}
 .sc{position:absolute;inset:0;background-position:center bottom;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;transition:transform 1.4s cubic-bezier(.6,0,.2,1),opacity 1.4s ease,background-size 1.4s cubic-bezier(.6,0,.2,1),background-position 1.4s cubic-bezier(.6,0,.2,1)}
 /* far scene is 427x360; the sun sits at roughly (213, 262). "cover" is written out so it can animate into the zoom */
 .far{background-image:url(/scene-far.png);background-size:max(100cqw,118.6cqh) auto;background-position:50% 100%}
-.at-mid .far,.at-contact .far{background-size:max(427cqw,683cqh) auto;background-position:50% calc(50% - max(82cqw,131cqh))}
+.at-mid .far,.at-contact .far{background-size:max(560cqw,900cqh) auto;background-position:50% calc(50% - max(107.7cqw,173cqh))}
 .at-contact .far{opacity:0}
 .near{background-image:url(/scene-near.png);opacity:0;transform:scale(1.12)}
 .at-contact .near{opacity:1;transform:scale(1)}
-.wash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 72% 78% at 50% 50%,#f2c230 58%,rgb(242 194 48/0) 100%);opacity:0;transition:opacity 1.2s ease}
+.wash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 86% at 50% 50%,#f2c230 68%,rgb(242 194 48/0) 100%);opacity:0;transition:opacity 1.2s ease}
 .at-mid .wash{opacity:1}
 .rail{position:absolute;left:0;top:24px;bottom:38px;width:38px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:8px;box-sizing:border-box;color:#0c0c0c}
 .rb{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;min-width:44px;box-sizing:border-box;padding:0;background:none;border:2px solid transparent;color:inherit;font:400 13px/1 'Silkscreen',monospace;letter-spacing:.1em;text-decoration:none;cursor:pointer;text-align:left}
@@ -134,7 +134,7 @@ html,body{height:100%}
 .y-eb{margin:0;font:700 14px/1 'Silkscreen',monospace;letter-spacing:.3em;color:#0c0c0c}
 .y-line{margin:0;font:700 clamp(20px,2.4vw,30px)/1.25 'Playfair Display',Georgia,serif;text-wrap:balance}
 .y-line.sm{font-size:clamp(17px,1.8vw,22px)}
-.num-h{margin:0;font:400 clamp(120px,min(30cqw,52cqh),440px)/.85 'Jacquard 24',serif;letter-spacing:0;white-space:nowrap}
+.num-h{margin:0;max-width:100%;font:400 clamp(52px,min(10.5cqw,24cqh),170px)/1 'Jacquard 24',serif;letter-spacing:.01em;text-wrap:balance}
 /* custom blackletter 5 drawn on Jacquard 24's pixel grid: 1 px = 30/1290 em */
 .five{--px:calc(30em/1290);display:inline-block;width:calc(14*var(--px));height:calc(22*var(--px));vertical-align:calc(-5*var(--px));fill:currentColor;shape-rendering:crispEdges}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -155,16 +155,21 @@ html,body{height:100%}
 .ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 
 .tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}
-.tile{--s:16px;--r:5px;display:flex;box-sizing:border-box;height:clamp(64px,13cqh,84px);padding:10px;background:#ecebe3}
+.tile{--s:16px;--r:5px;display:flex;box-sizing:border-box;height:clamp(56px,11cqh,76px);padding:9px;background:#ecebe3}
+
+/* What I Elevate: a tall section whose content sticks while each stamp pops in on scroll */
+.page.y.elevate{display:block;height:calc(300cqh);padding:0}
+.elevate-stick{position:sticky;top:0;height:100cqh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:24px 28px}
+.y-eb.goth.xl{font-size:clamp(64px,8cqw,93px)}
+.elevate .tile{opacity:0;transform:translateY(24px) scale(.85);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.elevate .tile.on{opacity:1;transform:none}
 .tile.wide{grid-column:1/-1}
 .tile span{flex:1;display:flex;align-items:center;justify-content:center;padding:4px 8px;border:2px solid #0c0c0c;font:400 clamp(18px,2.2vw,28px)/1.05 'Coral Pixels',serif;color:#0c0c0c;text-wrap:balance}
 
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}
 .way{--s:20px;--r:6px;box-sizing:border-box;padding:16px;background:#ecebe3;text-align:left}
-.way.solo{width:min(480px,100%)}
 .way.solo .way-in{padding:16px 18px}
 .way.solo .way-q{font-size:clamp(19px,2.2vw,24px)}
-.build-list{max-width:620px;text-wrap:balance}
 .way-in{box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px;border:2px solid #0c0c0c;color:#0c0c0c}
 .way-h{margin:0;font:400 clamp(26px,2.8vw,34px)/1 'Coral Pixels',serif}
 .way-m{margin:0;font:700 12px/1 'Silkscreen',monospace;letter-spacing:.14em}

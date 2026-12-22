@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { BeforeAfter } from './before-after'
 
 // Blackletter 5 on Jacquard 24's pixel grid: 12 px wide plus 1 px side bearings, 17 rows above the baseline, 5 below.
@@ -34,37 +35,63 @@ const TUNE_WIDE = ['Communicating with your customer', 'Telling the brand story 
 
 const TUNE = ['Type & kerning', 'Color & spacing', 'Hierarchy', 'Logo', 'Packaging', 'Site & print']
 
-export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSeeSprints: () => void }) {
+const ELEVATE = [...TUNE_WIDE.map((t) => ({ t, wide: true })), ...TUNE.map((t) => ({ t, wide: false }))]
+
+function Elevate() {
+  const ref = useRef<HTMLElement>(null)
+  const [shown, setShown] = useState(0)
+
+  useEffect(() => {
+    const section = ref.current
+    const scroller = section?.closest<HTMLElement>('.scroll')
+    if (!section || !scroller) return
+    const update = () => {
+      const travel = section.offsetHeight - scroller.clientHeight
+      const progress = travel > 0 ? (scroller.scrollTop - section.offsetTop) / travel : 1
+      const next = Math.max(0, Math.min(ELEVATE.length, Math.floor(progress * (ELEVATE.length + 1))))
+      setShown(next)
+    }
+    update()
+    scroller.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      scroller.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
   return (
-    <>
-      <section className="page y" aria-labelledby="tune-h">
+    <section ref={ref} className="page y elevate" aria-labelledby="tune-h">
+      <div className="elevate-stick">
         <div className="y-col">
-          <h2 id="tune-h" className="y-eb goth">What I Elevate</h2>
+          <h2 id="tune-h" className="y-eb goth xl">What I Elevate</h2>
           <ul className="tiles">
-            {TUNE_WIDE.map((t) => (
-              <li className="tile wide perf" key={t}>
-                <span>{t}</span>
-              </li>
-            ))}
-            {TUNE.map((t) => (
-              <li className="tile perf" key={t}>
+            {ELEVATE.map(({ t, wide }, i) => (
+              <li className={`tile perf${wide ? ' wide' : ''}${i < shown ? ' on' : ''}`} key={t}>
                 <span>{t}</span>
               </li>
             ))}
           </ul>
         </div>
-      </section>
+      </div>
+    </section>
+  )
+}
+
+export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSeeSprints: () => void }) {
+  return (
+    <>
+      <Elevate />
 
       <section className="page y num" aria-labelledby="num-h">
         <h2 id="num-h" className="num-h">
-          <span className="vh">5</span>
+          Just <span className="vh">5</span>
           <svg className="five" viewBox="0 0 14 22" aria-hidden="true" focusable="false">
             <path d={FIVE_PATH} />
           </svg>
-          0<span> ms</span>
+          0 milliseconds.
         </h2>
-        <p className="y-line sans">That&apos;s how long your business gets.</p>
-        <p className="y-note">(Just 50 milliseconds.)</p>
+        <p className="y-line sans">(That&apos;s how long your business gets to make an impression.)</p>
       </section>
 
       <section className="page y" aria-labelledby="proof-h">
@@ -102,15 +129,20 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
       <section className="page y" aria-labelledby="build-h">
         <div className="y-col">
           <h2 id="build-h" className="y-eb goth">I Build It</h2>
-          <article className="way perf solo">
-            <div className="way-in">
-              <p className="way-m">PROOF · KINDLE</p>
-              <p className="way-q">They needed a proper Kindle file, so I researched it and built the tester.</p>
-            </div>
-          </article>
-          <p className="y-line build-list">
-            500-page catalogues, monthly magazines, high-end coffee table books, and branding systems.
-          </p>
+          <div className="ways">
+            <article className="way perf solo">
+              <div className="way-in">
+                <p className="way-m">PROOF · KINDLE</p>
+                <p className="way-q">They needed a proper Kindle file, so I researched it and built the tester.</p>
+              </div>
+            </article>
+            <article className="way perf solo">
+              <div className="way-in">
+                <p className="way-m">PROOF · DESIGN</p>
+                <p className="way-q">500-page catalogues, monthly magazines, and branding systems.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 

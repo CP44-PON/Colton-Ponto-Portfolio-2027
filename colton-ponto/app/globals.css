@@ -202,9 +202,11 @@ html,body{height:100%}
 .pw-bar{position:relative;flex:none;display:flex;align-items:center;justify-content:center;height:34px;border-bottom:2px solid #0c0c0c;background:repeating-linear-gradient(#0c0c0c 0 2px,#ecebe3 2px 5px) center/calc(100% - 16px) 20px no-repeat,#ecebe3}
 .pw-title{margin:0;padding:0 14px;background:#ecebe3;font:700 13px/1 'Silkscreen',monospace;letter-spacing:.12em}
 .pw-x{position:absolute;left:14px;top:50%;width:22px;height:22px;transform:translateY(-50%);padding:0;border:2px solid #0c0c0c;background:#ecebe3;cursor:pointer;box-shadow:0 0 0 3px #ecebe3}
-.pw-x:hover,.pw-x:focus-visible{background:#0c0c0c;outline:none}
+.pw-x{display:flex;align-items:center;justify-content:center;color:#0c0c0c}
+.pw-x svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.2;shape-rendering:crispEdges}
+.pw-x:hover,.pw-x:focus-visible{background:#0c0c0c;color:#ecebe3;outline:none}
 .pw-body{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#0c0c0c #ecebe3}
-.pw-head{position:sticky;top:0;z-index:1;display:flex;flex-direction:column;gap:12px;padding:20px 24px;background:#f2c230;border-bottom:2px solid #0c0c0c}
+.pw-head{display:flex;flex-direction:column;gap:12px;padding:20px 24px;background:#f2c230;border-bottom:2px solid #0c0c0c}
 .pw-client{margin:0;font:700 12px/1 'Silkscreen',monospace;letter-spacing:.14em}
 .pw-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .pw-h{margin:0 0 6px;font:400 clamp(30px,3.6vw,42px)/1 'Jacquard 24',serif}

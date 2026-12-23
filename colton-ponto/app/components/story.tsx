@@ -49,7 +49,22 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; story
       ],
     },
   },
-  { title: 'Candid Coffee Roasters', client: '', img: '', alt: '' },
+  {
+    title: 'Candid Coffee Roasters',
+    client: 'Packaging solutions',
+    img: '/candid/old-school-cool.webp',
+    alt: 'Candid Coffee Roasters boxes in low light, with the red Old School Cool label in front.',
+    story: {
+      why: '[Why Candid needed new packaging. One or two lines on the brief and what was at stake.]',
+      result: '[What came out of it. One or two lines on the outcome, sales, or response.]',
+      shots: [
+        { src: '/candid/lineup.webp', alt: 'Three white Candid boxes in a row on a glossy table: olive Journeyman, red Old School Cool, and blue Espresso labels.' },
+        { src: '/candid/journeyman.webp', alt: 'A stack of Candid boxes with the olive Journeyman label in front and the red and blue labels behind.' },
+        { src: '/candid/old-school-cool.webp', alt: 'Candid boxes with the red Old School Cool label in front, lit by a strip of window light.' },
+        { src: '/candid/flat-lay.webp', alt: 'An overhead view of the Espresso, Journeyman, and Old School Cool boxes laid at angles.' },
+      ],
+    },
+  },
   { title: 'Grace & Stella', client: '', img: '', alt: '' },
   { title: 'Fun Stuff', client: '', img: '', alt: '' },
 ]

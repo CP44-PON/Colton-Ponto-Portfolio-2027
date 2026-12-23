@@ -35,7 +35,11 @@ export function ProjectWindow({
     >
       <div className="pw-win">
         <div className="pw-bar">
-          <button className="pw-x" type="button" onClick={() => ref.current?.close()} aria-label="Close window" />
+          <button className="pw-x" type="button" onClick={() => ref.current?.close()} aria-label="Close window">
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M1 1l10 10M11 1L1 11" />
+            </svg>
+          </button>
           <h2 id="pw-title" className="pw-title">
             {title}
           </h2>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ProjectWindow, type ProjectStory } from './project-window'
+import { ThumbCycle } from './thumb-cycle'
 
 // Blackletter 5 on Jacquard 24's pixel grid: 12 px wide plus 1 px side bearings, 17 rows above the baseline, 5 below.
 const FIVE = [
@@ -31,7 +32,7 @@ const FIVE_PATH = FIVE.flatMap((row, y) =>
   [...row.matchAll(/#+/g)].map((m) => `M${(m.index ?? 0) + 1} ${y}h${m[0].length}v1h-${m[0].length}z`),
 ).join('')
 
-const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?: number; story?: ProjectStory }[] = [
+const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?: number; cycle?: boolean; story?: ProjectStory }[] = [
   {
     title: 'WEST Magazine',
     client: 'Westbank Real Estate',
@@ -81,7 +82,29 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?
       ],
     },
   },
-  { title: 'Fun Stuff', client: '', img: '', alt: '' },
+  {
+    title: 'Fun Stuff',
+    client: '',
+    img: '',
+    alt: 'A rotating set of side projects: lettering, game-style title cards, a helmet, cycling gear, and real estate print.',
+    cycle: true,
+    story: {
+      why: '[What Fun Stuff is. One or two lines on the side projects and why you make them.]',
+      result: '[What came out of it. One or two lines on what these led to.]',
+      shots: [
+        { src: '/fun/back-when.webp', alt: '"Back When" lettering built as tall orange isometric blocks on a deep red background.' },
+        { src: '/fun/dairy-1.webp', alt: 'All About Dairy pixel art title card for @hannasaysmoo, Level 1: Make some Cheese, with a pixel cow under a blue sky.', pixel: true },
+        { src: '/fun/helmet-side.webp', alt: 'A black motorcycle helmet painted with blue and white zigzag stripes, sitting on a rusty barrel.' },
+        { src: '/fun/bellevue-map.webp', alt: 'A Bellevue Village brochure spread with a neighbourhood amenities list and a navy map of St. Albert dotted with colored pins.' },
+        { src: '/fun/liv-bottles.webp', alt: 'Two clear Liv water bottles with a purple Liv logo and coral triangle pattern, beside the flat label dieline.' },
+        { src: '/fun/dairy-2.webp', alt: 'All About Dairy pixel art title card, Level 2: Ice Cream Scream!, set on a night sky with snow.', pixel: true },
+        { src: '/fun/helmet-back.webp', alt: 'The back of the painted helmet, reading WIN WIN in white letters split by a blue starburst.' },
+        { src: '/fun/giant-socks.webp', alt: 'Four pairs of patterned Giant cycling socks made with endur, in black, blue, and striped designs.' },
+        { src: '/fun/bellevue-stationery.webp', alt: 'Bellevue Village letterhead with a circular BV monogram, beside a navy and cream registration card.' },
+        { src: '/fun/dairy-3.webp', alt: 'All About Dairy pixel art title card, Level 3: How Milk is Made!, on a teal background.', pixel: true },
+      ],
+    },
+  },
 ]
 
 const ELEVATE = [
@@ -160,7 +183,13 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
               const inner = (
                 <>
                   <span className="project-img" style={p.zoom ? ({ '--zoom': p.zoom } as React.CSSProperties) : undefined}>
-                    {p.img ? <img src={p.img} alt={p.alt} /> : <span aria-hidden="true">{p.title}</span>}
+                    {p.cycle && p.story ? (
+                      <ThumbCycle shots={p.story.shots} label={p.alt} />
+                    ) : p.img ? (
+                      <img src={p.img} alt={p.alt} />
+                    ) : (
+                      <span aria-hidden="true">{p.title}</span>
+                    )}
                   </span>
                   <span className="project-t">{p.title}</span>
                   {p.client && <span className="project-c">{p.client}</span>}

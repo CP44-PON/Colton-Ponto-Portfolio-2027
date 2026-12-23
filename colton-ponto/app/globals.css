@@ -194,6 +194,10 @@ html,body{height:100%}
 .project-open:hover .project-img img{transform:scale(calc(var(--zoom,1) * 1.04))}
 .project-open .project-img img{transition:transform .4s ease}
 .project-open .project-t::after{content:' →'}
+.cycle{position:relative;display:block;width:100%;height:100%}
+.project-img .cycle img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease,transform .4s ease}
+.project-img .cycle img.on{opacity:1}
+img.px{image-rendering:pixelated}
 
 /* in-page "pop up" window: a native dialog, so popup blockers never apply */
 .pw{padding:0;border:0;background:none;max-width:none;max-height:none;width:min(920px,calc(100vw - 32px));height:min(88vh,860px);overflow:visible}

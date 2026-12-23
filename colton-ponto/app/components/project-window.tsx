@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 
-export type Shot = { src: string; alt: string }
+export type Shot = { src: string; alt: string; pixel?: boolean }
 export type ProjectStory = { why: string; result: string; shots: Shot[] }
 
 export function ProjectWindow({
@@ -61,7 +61,7 @@ export function ProjectWindow({
           <ul className="pw-shots">
             {story.shots.map((s) => (
               <li key={s.src}>
-                <img src={s.src} alt={s.alt} loading="lazy" />
+                <img src={s.src} alt={s.alt} loading="lazy" className={s.pixel ? 'px' : undefined} />
               </li>
             ))}
           </ul>

@@ -60,7 +60,6 @@ export default function Page() {
     return () => clearInterval(t)
   }, [])
 
-  const toggle = (p: Panel) => setPanel((cur) => (cur === p ? 'none' : p))
   const go = (fn: () => void) => (e: MouseEvent) => {
     // keep the in-page anchor behaviour, plus run our state change
     fn()
@@ -173,8 +172,7 @@ export default function Page() {
                 </div>
 
                 <div className="btns2">
-                  <a className="btn buy big" href="#offer" onClick={go(() => setPanel('none'))}>WORK WITH ME</a>
-                  <button className={panel === 'work' ? 'btn big on' : 'btn big'} type="button" onClick={() => toggle('work')} aria-pressed={panel === 'work'}>SEE THE WORK</button>
+                  <a className="btn cta" href="#offer" onClick={go(() => setPanel('none'))}>WORK WITH ME</a>
                 </div>
                 <div className="hop">HOUSE OF PONTO</div>
               </div>

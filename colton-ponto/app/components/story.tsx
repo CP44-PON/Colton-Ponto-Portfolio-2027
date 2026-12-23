@@ -81,8 +81,6 @@ function Elevate() {
 export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSeeSprints: () => void }) {
   return (
     <>
-      <Elevate />
-
       <section className="page y num" aria-labelledby="num-h">
         <h2 id="num-h" className="num-h">
           Just <span className="vh">5</span>
@@ -92,7 +90,10 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
           0 milliseconds.
         </h2>
         <p className="y-line sans">(That&apos;s how long your business gets to make an impression.)</p>
+        <a className="btn y-cta" href={calendlyUrl} target="_blank" rel="noopener noreferrer">Book to Elevate your brand</a>
       </section>
+
+      <Elevate />
 
       <section className="page y" aria-labelledby="proof-h">
         <div className="y-col">

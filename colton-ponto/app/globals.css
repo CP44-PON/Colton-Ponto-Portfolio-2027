@@ -125,6 +125,10 @@ body{margin:0;background:#0c0c0c}
 .close{align-items:center;text-align:center;gap:20px}
 html,body{height:100%}
 
+.btn.cta{font:700 16px/1 'Inter','Helvetica Neue',Arial,sans-serif;letter-spacing:.06em;min-height:46px;padding:12px 30px;background:#f2c230;color:#0c0c0c;border-color:#f2c230;text-shadow:none}
+.btn.cta:hover{background:#0c0c0c;color:#f2c230;border-color:#f2c230}
+.btn.cta:focus-visible{outline-color:#f2c230}
+.btn.y-cta{font:700 16px/1 'Inter','Helvetica Neue',Arial,sans-serif;letter-spacing:.02em;padding:14px 28px;min-height:48px}
 .btns2{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%;padding-top:13px}
 
 /* yellow story sections */

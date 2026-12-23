@@ -31,12 +31,12 @@ const FIVE_PATH = FIVE.flatMap((row, y) =>
   [...row.matchAll(/#+/g)].map((m) => `M${(m.index ?? 0) + 1} ${y}h${m[0].length}v1h-${m[0].length}z`),
 ).join('')
 
-const PROJECTS: { title: string; client: string; img: string; alt: string; story?: ProjectStory }[] = [
+const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?: number; story?: ProjectStory }[] = [
   {
     title: 'WEST Magazine',
     client: 'Westbank Real Estate',
-    img: '/work-west.webp',
-    alt: 'An open spread of WEST Magazine: a black and white portrait beside a photo of a pool under a timber lattice canopy.',
+    img: '/west/thumb.png',
+    alt: 'The WEST Magazine cover up close: the WEST logo above a line drawing of a person reaching toward a bird.',
     story: {
       why: '[Why Westbank needed WEST. One or two lines on the brief and what was at stake.]',
       result: '[What came out of it. One or two lines on the outcome, reach, or response.]',
@@ -53,6 +53,7 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; story
     title: 'Candid Coffee Roasters',
     client: 'Packaging solutions',
     img: '/candid/old-school-cool.webp',
+    zoom: 1.3,
     alt: 'Candid Coffee Roasters boxes in low light, with the red Old School Cool label in front.',
     story: {
       why: '[Why Candid needed new packaging. One or two lines on the brief and what was at stake.]',
@@ -141,7 +142,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
             {PROJECTS.map((p, i) => {
               const inner = (
                 <>
-                  <span className="project-img">
+                  <span className="project-img" style={p.zoom ? ({ '--zoom': p.zoom } as React.CSSProperties) : undefined}>
                     {p.img ? <img src={p.img} alt={p.alt} /> : <span aria-hidden="true">{p.title}</span>}
                   </span>
                   <span className="project-t">{p.title}</span>
@@ -189,7 +190,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
               <div className="way-in">
                 <h3 className="way-h">Fit &amp; Finish Sprint</h3>
                 <p className="way-m">1, 3 OR 7 DAYS</p>
-                <p className="way-p">I make the changes and build what&apos;s missing. No months-long agency process: we research, prepare, and dive right into it.</p>
+                <p className="way-p">We meet and build what&apos;s missing. No months-long agency process: we research, prepare, and dive right into it.</p>
                 <a className="btn" href="#top" onClick={onSeeSprints}>APPLY FOR A SPRINT</a>
               </div>
             </article>

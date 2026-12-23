@@ -134,14 +134,14 @@ export default function Page() {
                   <span>→ DESIGN HELP</span>
                 </a>
                 <h1 className="name">Colton Ponto</h1>
-                <p className="ad">ART DIRECTION</p>
+                <p className="ad">ART DIRECTION &amp; STRATEGY</p>
 
                 <div className="mid">
                   {panel === 'none' && (
                     <div className="offer">
                       <div className="offer-h">You made something great. I make sure it looks it.</div>
                       <p className="offer-p">
-                        Strangers form a first impression of your business in 50 milliseconds. I tune what they see first, clarify the vision, articulate it, build it, and build the world.
+                        Strangers form a first impression of your business in 50 milliseconds. I tune what they see first, clarify the vision, articulate it, build it.
                       </p>
                     </div>
                   )}

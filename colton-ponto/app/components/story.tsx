@@ -39,8 +39,8 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?
     img: '/west/thumb.png',
     alt: 'The WEST Magazine cover up close: the WEST logo above a line drawing of a person reaching toward a bird.',
     story: {
-      why: '[Why Westbank needed WEST. One or two lines on the brief and what was at stake.]',
-      result: '[What came out of it. One or two lines on the outcome, reach, or response.]',
+      why: 'Westbank needed WEST to promote the new Kengo Kuma building, Alberni: a stunning, unique building, and a story of how East meets West.',
+      result: 'The perfect highlight for the magazine’s release party at the Fairmont Pacific Rim, displaying East meets West and highlighting Kengo Kuma.',
       shots: [
         { src: '/west/cover.webp', alt: 'The WEST Magazine cover: a white cover with the WEST logo and a line drawing of a person reaching toward a bird.' },
         { src: '/west/kengo-opener.webp', alt: 'The Layers of Character opener on Kengo Kuma, with a full-page photo of the SunnyHills cypress lattice building.' },
@@ -57,8 +57,8 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?
     zoom: 1.3,
     alt: 'Candid Coffee Roasters boxes in low light, with the red Old School Cool label in front.',
     story: {
-      why: '[Why Candid needed new packaging. One or two lines on the brief and what was at stake.]',
-      result: '[What came out of it. One or two lines on the outcome, sales, or response.]',
+      why: 'Candid needed a cohesive coffee labeling system that worked across everything from 250 g boxes up to 1–2.3 kg coffee bags.',
+      result: 'A clean system that clearly displays the important info and gives each coffee its own character.',
       shots: [
         { src: '/candid/lineup.webp', alt: 'Three white Candid boxes in a row on a glossy table: olive Journeyman, red Old School Cool, and blue Espresso labels.' },
         { src: '/candid/journeyman.webp', alt: 'A stack of Candid boxes with the olive Journeyman label in front and the red and blue labels behind.' },
@@ -73,8 +73,8 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?
     img: '/grace-stella/combo-pack.webp',
     alt: 'Grace & Stella Under Eye Mask Combo Pack boxes in pastel pink, yellow, and blue waves, with gold, pink, and blue mask pouches fanned beside them.',
     story: {
-      why: '[Why Grace & Stella needed this packaging. One or two lines on the brief and what was at stake.]',
-      result: '[What came out of it. One or two lines on the outcome, sales, or response.]',
+      why: 'Grace & Stella needed this packaging to clearly show the updated Combo Pack and clamshell for sale at Costco.',
+      result: 'High sales, and repeated requests from Costco for more seasonal items.',
       shots: [
         { src: '/grace-stella/combo-pack.webp', alt: 'Two Under Eye Mask Combo Pack boxes with pastel waves, beside fanned gold, pink, and blue mask pouches.' },
         { src: '/grace-stella/eye-glow-trio.webp', alt: 'The pink Eye Glow Trio blister card holding moisturizing, energizing, and illuminating eye mask pouches, with bilingual English and French copy.' },
@@ -84,13 +84,13 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?
   },
   {
     title: 'Fun Stuff',
-    client: '',
+    client: 'Logos, Motion, Brand, +',
     img: '',
-    alt: 'A rotating set of side projects: lettering, game-style title cards, a helmet, cycling gear, and real estate print.',
+    alt: 'A rotating set of side projects: lettering, logos, game-style title cards, a helmet, cycling gear, and real estate print.',
     cycle: true,
     story: {
-      why: '[What Fun Stuff is. One or two lines on the side projects and why you make them.]',
-      result: '[What came out of it. One or two lines on what these led to.]',
+      why: 'Client logos, branding, and motion, mixed with personal design work: all the fun stuff I love doing.',
+      result: 'Flexing my creativity to bring joy and results to clients.',
       shots: [
         { src: '/fun/back-when.webp', alt: '"Back When" lettering built as tall orange isometric blocks on a deep red background.' },
         { src: '/fun/dairy-1.webp', alt: 'All About Dairy pixel art title card for @hannasaysmoo, Level 1: Make some Cheese, with a pixel cow under a blue sky.', pixel: true },
@@ -102,6 +102,15 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?
         { src: '/fun/giant-socks.webp', alt: 'Four pairs of patterned Giant cycling socks made with endur, in black, blue, and striped designs.' },
         { src: '/fun/bellevue-stationery.webp', alt: 'Bellevue Village letterhead with a circular BV monogram, beside a navy and cream registration card.' },
         { src: '/fun/dairy-3.webp', alt: 'All About Dairy pixel art title card, Level 3: How Milk is Made!, on a teal background.', pixel: true },
+        { src: '/fun/escape.webp', alt: '"Escape" lettering stretched into streaking yellow and black lines across a red background.' },
+        { src: '/fun/founders-logo.webp', alt: 'The Founders Block North wordmark in a refined serif, with Est. 2019 above.' },
+        { src: '/fun/hype.webp', alt: '"HYPE" lettering for PlayThruCrew in purple, echoed by cyan, pink, green, and orange offset layers.' },
+        { src: '/fun/good-news.webp', alt: '"Good News & Good News" in chunky orange and blue 3D letters on pale pink.' },
+        { src: '/fun/homestead.webp', alt: 'The Homestead wordmark in white with an orange offset, over a dark photo of horses pulling a hay baler.' },
+        { src: '/fun/old-oaths.webp', alt: '"Old Oaths" in glossy gold 3D letters casting long shadows on a deep blue background.' },
+        { src: '/fun/crystal-ball.webp', alt: 'An illustrated crystal ball on a navy stand, glowing yellow with radiating lines.' },
+        { src: '/fun/founders-stationery.webp', alt: 'Founders Block stationery: a letterhead, two business cards, and sage green envelopes.' },
+        { src: '/fun/loyal-customer.webp', alt: '"I\'m such a loyal customer" in wavy green layered lettering on blush.' },
       ],
     },
   },

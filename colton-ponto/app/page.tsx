@@ -74,9 +74,9 @@ export default function Page() {
             <svg className="i-menu" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h12M2 8.5h12M2 12.5h12" /></svg>
             <svg className="i-close" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3.5L5 8l4.5 4.5M13 3.5L8.5 8l4.5 4.5" /></svg>
           </button>
-          <a className="rb" href="#top" onClick={go(() => { setRail(false); setPanel('none') })} aria-label="Index" title="Index"><Icon d={I.home} /></a>
-          <a className="rb" href="#top" onClick={go(() => { setPanel('work'); setRail(false) })} aria-label="Work" title="Work"><Icon d={I.work} /></a>
-          <a className="rb" href="#top" onClick={go(() => { setPanel('buy'); setRail(false) })} aria-label="Buy" title="Buy"><Icon d={I.buy} /></a>
+          <a className="rb" href="#top" onClick={go(() => { setRail(false); setPanel('none') })} aria-label="Home" title="Home"><Icon d={I.home} /></a>
+          <a className="rb" href="#projects" onClick={go(() => setRail(false))} aria-label="Work" title="Work"><Icon d={I.work} /></a>
+          <a className="rb" href="#offer" onClick={go(() => setRail(false))} aria-label="Buy" title="Buy"><Icon d={I.buy} /></a>
           <a className="rb" href="#contact" onClick={go(() => setRail(false))} aria-label="Contact" title="Contact"><Icon d={I.mail} /></a>
         </div>
 
@@ -95,9 +95,9 @@ export default function Page() {
               <div className="dr-hop">HOUSE OF PONTO</div>
             </div>
             <nav className="dr-nav" aria-label="Sections">
-              <a className="rb" href="#top" onClick={go(() => { setRail(false); setPanel('none') })}><Icon d={I.home} />01 INDEX</a>
-              <a className="rb" href="#top" onClick={go(() => { setPanel('work'); setRail(false) })}><Icon d={I.work} />02 WORK</a>
-              <a className="rb buy" href="#top" onClick={go(() => { setPanel('buy'); setRail(false) })}><Icon d={I.buy} />03 BUY</a>
+              <a className="rb" href="#top" onClick={go(() => { setRail(false); setPanel('none') })}><Icon d={I.home} />01 HOME</a>
+              <a className="rb" href="#projects" onClick={go(() => setRail(false))}><Icon d={I.work} />02 WORK</a>
+              <a className="rb buy" href="#offer" onClick={go(() => setRail(false))}><Icon d={I.buy} />03 BUY</a>
               <a className="rb" href="#contact" onClick={go(() => setRail(false))}><Icon d={I.mail} />04 CONTACT</a>
             </nav>
             <div className="dr-blk">

@@ -57,7 +57,7 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?
     zoom: 1.3,
     alt: 'Candid Coffee Roasters boxes in low light, with the red Old School Cool label in front.',
     story: {
-      why: 'Candid needed a cohesive coffee labeling system that worked across everything from 250 g boxes up to 1–2.3 kg coffee bags.',
+      why: 'Candid needed a cohesive coffee labeling system that worked across 250g boxes up to Kg bags.',
       result: 'A clean system that clearly displays the important info and gives each coffee its own character.',
       shots: [
         { src: '/candid/lineup.webp', alt: 'Three white Candid boxes in a row on a glossy table: olive Journeyman, red Old School Cool, and blue Espresso labels.' },
@@ -184,7 +184,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
 
       <Elevate />
 
-      <section className="page y" aria-labelledby="proof-h">
+      <section id="projects" className="page y" aria-labelledby="proof-h">
         <div className="y-col">
           <h2 id="proof-h" className="y-eb goth">Projects</h2>
           <ul className="projects">

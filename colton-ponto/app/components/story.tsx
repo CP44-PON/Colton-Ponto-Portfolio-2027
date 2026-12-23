@@ -51,7 +51,7 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?
   },
   {
     title: 'Candid Coffee Roasters',
-    client: 'Packaging solutions',
+    client: 'Packaging System',
     img: '/candid/old-school-cool.webp',
     zoom: 1.3,
     alt: 'Candid Coffee Roasters boxes in low light, with the red Old School Cool label in front.',
@@ -66,15 +66,32 @@ const PROJECTS: { title: string; client: string; img: string; alt: string; zoom?
       ],
     },
   },
-  { title: 'Grace & Stella', client: '', img: '', alt: '' },
+  {
+    title: 'Grace & Stella',
+    client: 'Packaging Design',
+    img: '/grace-stella/combo-pack.webp',
+    alt: 'Grace & Stella Under Eye Mask Combo Pack boxes in pastel pink, yellow, and blue waves, with gold, pink, and blue mask pouches fanned beside them.',
+    story: {
+      why: '[Why Grace & Stella needed this packaging. One or two lines on the brief and what was at stake.]',
+      result: '[What came out of it. One or two lines on the outcome, sales, or response.]',
+      shots: [
+        { src: '/grace-stella/combo-pack.webp', alt: 'Two Under Eye Mask Combo Pack boxes with pastel waves, beside fanned gold, pink, and blue mask pouches.' },
+        { src: '/grace-stella/eye-glow-trio.webp', alt: 'The pink Eye Glow Trio blister card holding moisturizing, energizing, and illuminating eye mask pouches, with bilingual English and French copy.' },
+        { src: '/grace-stella/holiday-pack.webp', alt: 'The limited edition holiday under eye masks card in pink with a red bow, ribbons, and gold sparkles around the three mask pouches.' },
+      ],
+    },
+  },
   { title: 'Fun Stuff', client: '', img: '', alt: '' },
 ]
 
-const TUNE_WIDE = ['Communicating with your customer', 'Telling the brand story and making sales']
-
-const TUNE = ['Type & kerning', 'Color & spacing', 'Hierarchy', 'Logo', 'Packaging', 'Site & print']
-
-const ELEVATE = [...TUNE_WIDE.map((t) => ({ t, wide: true })), ...TUNE.map((t) => ({ t, wide: false }))]
+const ELEVATE = [
+  'Strategic sales',
+  'Communicate to your customer',
+  'Tell your brand story',
+  'How you serve',
+  'Bring the vision to reality',
+  '+ All the beautiful graphic design things',
+].map((t) => ({ t, wide: true }))
 
 function Elevate() {
   const ref = useRef<HTMLElement>(null)

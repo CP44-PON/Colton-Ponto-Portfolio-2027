@@ -135,6 +135,7 @@ export default function Page() {
                 </a>
                 <h1 className="name">Colton Ponto</h1>
                 <p className="ad">ART DIRECTION &amp; STRATEGY</p>
+                <div className="hop">HOUSE OF PONTO</div>
 
                 <div className="mid">
                   {panel === 'none' && (
@@ -174,7 +175,6 @@ export default function Page() {
                 <div className="btns2">
                   <a className="btn cta" href="#offer" onClick={go(() => setPanel('none'))}>WORK WITH ME</a>
                 </div>
-                <div className="hop">HOUSE OF PONTO</div>
               </div>
             </section>
 

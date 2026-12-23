@@ -167,6 +167,8 @@ html,body{height:100%}
 .y-eb.goth.xl{font-size:clamp(64px,8cqw,93px)}
 .elevate .tile{opacity:0;transform:translateY(24px) scale(.85);transition:opacity .35s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
 .elevate .tile.on{opacity:1;transform:none}
+.elevate .tiles{gap:10px}
+.elevate .tile{height:clamp(46px,9cqh,64px);padding:7px}
 .tile.wide{grid-column:1/-1}
 .tile span{flex:1;display:flex;align-items:center;justify-content:center;padding:4px 8px;border:2px solid #0c0c0c;font:400 clamp(18px,2.2vw,28px)/1.05 'Coral Pixels',serif;color:#0c0c0c;text-wrap:balance}
 

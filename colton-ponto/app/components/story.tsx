@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ProjectWindow, type ProjectStory } from './project-window'
 
 // Blackletter 5 on Jacquard 24's pixel grid: 12 px wide plus 1 px side bearings, 17 rows above the baseline, 5 below.
 const FIVE = [
@@ -30,12 +31,23 @@ const FIVE_PATH = FIVE.flatMap((row, y) =>
   [...row.matchAll(/#+/g)].map((m) => `M${(m.index ?? 0) + 1} ${y}h${m[0].length}v1h-${m[0].length}z`),
 ).join('')
 
-const PROJECTS = [
+const PROJECTS: { title: string; client: string; img: string; alt: string; story?: ProjectStory }[] = [
   {
     title: 'WEST Magazine',
     client: 'Westbank Real Estate',
     img: '/work-west.webp',
     alt: 'An open spread of WEST Magazine: a black and white portrait beside a photo of a pool under a timber lattice canopy.',
+    story: {
+      why: '[Why Westbank needed WEST. One or two lines on the brief and what was at stake.]',
+      result: '[What came out of it. One or two lines on the outcome, reach, or response.]',
+      shots: [
+        { src: '/west/cover.webp', alt: 'The WEST Magazine cover: a white cover with the WEST logo and a line drawing of a person reaching toward a bird.' },
+        { src: '/west/kengo-opener.webp', alt: 'The Layers of Character opener on Kengo Kuma, with a full-page photo of the SunnyHills cypress lattice building.' },
+        { src: '/west/kengo-spread.webp', alt: 'A Kengo Kuma spread with a black and white portrait and a rendering of a pool under a timber lattice canopy.' },
+        { src: '/west/nsx-opener.webp', alt: 'The Singularity of Purpose opener on the 2017 Acura NSX, with a red NSX cornering on a race track.' },
+        { src: '/west/nsx-spread.webp', alt: 'An NSX spread with a close-up of the red front end, the interior, and a red and yellow NSX side by side from above.' },
+      ],
+    },
   },
   { title: 'Candid Coffee Roasters', client: '', img: '', alt: '' },
   { title: 'Grace & Stella', client: '', img: '', alt: '' },
@@ -90,6 +102,7 @@ function Elevate() {
 }
 
 export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSeeSprints: () => void }) {
+  const [openProject, setOpenProject] = useState<number | null>(null)
   return (
     <>
       <section className="page y num" aria-labelledby="num-h">
@@ -110,16 +123,38 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
         <div className="y-col">
           <h2 id="proof-h" className="y-eb goth">Projects</h2>
           <ul className="projects">
-            {PROJECTS.map((p) => (
-              <li className="project perf" key={p.title}>
-                <div className="project-img">
-                  {p.img ? <img src={p.img} alt={p.alt} /> : <span aria-hidden="true">{p.title}</span>}
-                </div>
-                <h3 className="project-t">{p.title}</h3>
-                {p.client && <p className="project-c">{p.client}</p>}
-              </li>
-            ))}
+            {PROJECTS.map((p, i) => {
+              const inner = (
+                <>
+                  <span className="project-img">
+                    {p.img ? <img src={p.img} alt={p.alt} /> : <span aria-hidden="true">{p.title}</span>}
+                  </span>
+                  <span className="project-t">{p.title}</span>
+                  {p.client && <span className="project-c">{p.client}</span>}
+                </>
+              )
+              return (
+                <li className="project perf" key={p.title}>
+                  {p.story ? (
+                    <button className="project-open" type="button" onClick={() => setOpenProject(i)} aria-haspopup="dialog">
+                      {inner}
+                      <span className="vh">Open project</span>
+                    </button>
+                  ) : (
+                    inner
+                  )}
+                </li>
+              )
+            })}
           </ul>
+          {openProject !== null && PROJECTS[openProject].story && (
+            <ProjectWindow
+              title={PROJECTS[openProject].title}
+              client={PROJECTS[openProject].client}
+              story={PROJECTS[openProject].story!}
+              onClose={() => setOpenProject(null)}
+            />
+          )}
         </div>
       </section>
 

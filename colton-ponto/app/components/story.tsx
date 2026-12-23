@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { BeforeAfter } from './before-after'
 
 // Blackletter 5 on Jacquard 24's pixel grid: 12 px wide plus 1 px side bearings, 17 rows above the baseline, 5 below.
 const FIVE = [
@@ -30,6 +29,18 @@ const FIVE = [
 const FIVE_PATH = FIVE.flatMap((row, y) =>
   [...row.matchAll(/#+/g)].map((m) => `M${(m.index ?? 0) + 1} ${y}h${m[0].length}v1h-${m[0].length}z`),
 ).join('')
+
+const PROJECTS = [
+  {
+    title: 'WEST Magazine',
+    client: 'Westbank Real Estate',
+    img: '/work-west.webp',
+    alt: 'An open spread of WEST Magazine: a black and white portrait beside a photo of a pool under a timber lattice canopy.',
+  },
+  { title: 'Candid Coffee Roasters', client: '', img: '', alt: '' },
+  { title: 'Grace & Stella', client: '', img: '', alt: '' },
+  { title: 'Fun Stuff', client: '', img: '', alt: '' },
+]
 
 const TUNE_WIDE = ['Communicating with your customer', 'Telling the brand story and making sales']
 
@@ -97,9 +108,18 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
 
       <section className="page y" aria-labelledby="proof-h">
         <div className="y-col">
-          <h2 id="proof-h" className="y-eb">THE PROOF</h2>
-          <BeforeAfter />
-          <p className="y-line sm">Strangers scored it before. Strangers scored it after.</p>
+          <h2 id="proof-h" className="y-eb goth">Projects</h2>
+          <ul className="projects">
+            {PROJECTS.map((p) => (
+              <li className="project perf" key={p.title}>
+                <div className="project-img">
+                  {p.img ? <img src={p.img} alt={p.alt} /> : <span aria-hidden="true">{p.title}</span>}
+                </div>
+                <h3 className="project-t">{p.title}</h3>
+                {p.client && <p className="project-c">{p.client}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -120,7 +140,7 @@ export function Story({ calendlyUrl, onSeeSprints }: { calendlyUrl: string; onSe
                 <h3 className="way-h">Fit &amp; Finish Sprint</h3>
                 <p className="way-m">1, 3 OR 7 DAYS</p>
                 <p className="way-p">I make the changes and build what&apos;s missing. No months-long agency process: we research, prepare, and dive right into it.</p>
-                <a className="btn" href="#top" onClick={onSeeSprints}>SEE SPRINTS</a>
+                <a className="btn" href="#top" onClick={onSeeSprints}>APPLY FOR A SPRINT</a>
               </div>
             </article>
           </div>
